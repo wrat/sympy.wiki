@@ -14,7 +14,7 @@ My name is Abhishek Verma and I am a second year Computer Science student at Nat
 Math has been a strong point for me. I have taken relevant courses in Math like Linear and Abstract algebra and I am quite familiar with the concepts.Presently I am taking Discrete Mathematics Course.
 
 ## Contribution to sympy
-Resently I have started contributing in sympy.most of my pull request related to limits and Integration.
+Resently I have started contributing in sympy.pull requests are related to limits and Integration.
 
 * Merged:
  * [#10792](https://github.com/sympy/sympy/pull/10792) integrals: Improved heurisch.py to get Unevaluated Integral Object of non-polynomial.
