@@ -1,4 +1,4 @@
-# GSOC 2016- Series Expansion
+# GSOC 2016- Abhishek Verma Series Expansion
 ## About Me
 My name is Abhishek Verma and I am a second year Computer Science student at National Institute of    Technology,JAIPUR.
 
