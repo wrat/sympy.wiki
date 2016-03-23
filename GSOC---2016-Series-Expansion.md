@@ -1,4 +1,4 @@
-# GSOC 2016- Abhishek Verma Series Expansion
+# GSOC 2016- Abhishek Verma: Series Expansion
 ## About Me
 My name is Abhishek Verma and I am a second year Computer Science student at National Institute of    Technology,JAIPUR.
 
@@ -172,7 +172,7 @@ sin(x)
          ```
          Writes the infinite series in summation form
          ```
-Most of test cases fails in these methods.I observe while fixing XFAIL Test case most of time there Computation of DE(Differential Equation is going to fail) .
+Most of test cases fails in these methods.I observe while fixing XFAIL Test case most of time while Computing of DE(Differential Equation is going to fail) .
 Here Example from XFAIL test case
 
    ```
@@ -345,7 +345,7 @@ step by solution of above example
       O[x]**4)
 
 ```
-So it time to implement it. and it is easy to implement it. [5] as explained about multi-series of Inverse Function. presently I am reading this book, and try to understand algorithm to computing these types of series.
+So it is time to implement it. and it is easy to implement it. [5] as explained about multi-series of Inverse Function. presently I am reading this book, and try to understand algorithm to computing these types of series.
 
 # Unifying the Series and Expansion
 
@@ -355,7 +355,9 @@ What exactly idea is FormalPowerSeries ---> series(FormalPowerSeries, TaylorSeri
 #### Basic class structure: <--un_series-->
 
 For Example:
+sample Run-
 ```
+
 >>> s=sin(x).un_series(x,0,Kind="formal")
 >>> s
   x + x**3/6 + x**5/120 + ...
@@ -532,3 +534,7 @@ Most of the references have pseudo-code given in their paper and I would refer t
 [6] [http://mathworld.wolfram.com/](http://mathworld.wolfram.com/)
 
 [7] [Wikipedia - Formal Power Series](https://en.wikipedia.org/wiki/Formal_power_series)
+
+Relevant group discussions
+* [https://groups.google.com/forum/#!topic/sympy/o214NoJ7tJY/discussion](https://groups.google.com/forum/#!topic/sympy/o214NoJ7tJY/discussion)
+* [https://groups.google.com/forum/#!topic/sympy/SlWVsSpoN5k/discussion](https://groups.google.com/forum/#!topic/sympy/SlWVsSpoN5k/discussion)
