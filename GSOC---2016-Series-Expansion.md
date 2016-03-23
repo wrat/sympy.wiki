@@ -30,7 +30,7 @@ Resently I have started contributing in sympy.pull requests are related to limit
 
 ### Project:
 
-The Project is divided into subject based on Improvement(Method Implementation) and Extension.In Gsoc 2014 and Gsoc 2015 lot of work has been already done by Avichal Dayal and Shivam Vats on FormalPowerSeries and Asymtotic Expansion.SymPy now has support for Formal   Power Series (series.formal).The algorithm[1] is more or less complete.According to me sympy need a good User-Interface for it's Series Representation and expansion for user.As like given in UD - Function expansions and series - user interface .
+The Project is divided into subject based on Improvement(Method Implementation) and Extension.In Gsoc 2014 and Gsoc 2015 lot of work has been already done by Avichal Dayal and Sartaj singh on FormalPowerSeries and Asymtotic Expansion.SymPy now has support for Formal   Power Series (series.formal).The algorithm[1] is more or less complete.According to me sympy need a good User-Interface for it's Series Representation and expansion for user.As like given in UD - Function expansions and series - user interface .
 
 Some method has been implemented in FormalPowerSeries But not all.There lots of thing for extension and Improvement in module.The module should be made faster.There are also a lot of XFAIL tests that can be made to pass.I have devided it in form of Sub project.
 
