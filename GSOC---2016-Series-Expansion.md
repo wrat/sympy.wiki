@@ -26,6 +26,8 @@ Resently I have started contributing in sympy.pull requests are related to limit
 
 *  [#10680](https://github.com/sympy/sympy/issues/10680) Integral is not working non-polynomial( x**log(x**log(x**log(x))) ).
 
+*Comment - Use code blocks for writing code*
+
 *  [#10868](https://github.com/sympy/sympy/issues/10868) sympy is unable to solve limit for function log( x ) + asech( x ) at both point x = 0 and x = oo .
 
 ### Project:
@@ -39,32 +41,34 @@ Here ,Sub-Project.
 * **Improvement**
   * Work on issue
     * XFAIL TEST for Formal Series
-    * Improve limit Algorithm
+    * Improve limit Algorithm *(Comment - How do you plan to do this?)*
     * Implement some method in present Formal Series
       * Inversion
       * composition
       * Convolution
       * Series Expansion With Assumptions of variable
 
-* **Extension of Formal Power series**
-    * Implement Formal Power series for Special Function/Orthogonal Polynomial
-    * Implementing Multi-Variate Formal Power series
+*Comment - Examples of how the above things would be nice*
 
-* **Unifying series and expansion**
+* **Extension of Formal Power series**
+    * Implement Formal Power series for Special Function/Orthogonal Polynomial *(Comment - Some Details please)*
+    * Implementing Multi-Variate Formal Power series *(Comment - How do you plan on doing this?)*
+
+* **Unifying series and expansion** *(Comment - Something need to be added here?)*
 # **Timeline:**
    
     * Week 1: Made Pass All @XFAIL TEST - CASES In Formal Series
     * Week 2: Implement Method Related to limit and method for fast limit computation(limit With oscillating function 
-                Implement Tractable function(gruntz unable to solve) )
+                Implement Tractable function(gruntz unable to solve) ) *(Comment - Specifications?)*
     * Week 3: Implement Extra method in Formal Series(Inverse , composition,convolution,series with assumption,etc)
     * Week 4: Add test-cases for FormalSeries for new operation
-    * Week 5: Implement FormalSeries Special Funtion and Add Test - cases
-    * Week 6: Implement Multivariate Series for Normal function.
-    * Week 7-8 : Implement Multivariate Series for inverse Function
-    * Week 9: Add Test Case For Multivariate -Series.
+    * Week 5: Implement FormalSeries Special Funtion and Add Test - cases *(Comment - Specifications?)*
+    * Week 6: Implement Multivariate Series for Normal function. *(Comment - Specifications?)*
+    * Week 7-8 : Implement Multivariate Series for inverse Function *(Comment - Specifications?)*
+    * Week 9: Add Test Case For Multivariate -Series. *(Comment - This is generally done along with the code)*
     * Week 10: Unifying all type of series(Import Whole Implementation of Formal Series to new series module 
-                 un_series() )
-    * Week 11: Work on Internal Representation of Series(Differentiate all types series)
+                 un_series() ) *(Comment - Elaborate)*
+    * Week 11: Work on Internal Representation of Series(Differentiate all types series) *(Comment - Elaborate)*
     * Week 12: Add test cases for new series module (un_series)
     * Week 13: Documentation, docstrings and stylistic changes where necessary
 
@@ -140,6 +144,7 @@ sin(x)
      2    24        
 >>> 
 
+*Comment - You could work on https://github.com/sympy/sympy/issues/9885*
 ```
 # Improvement
 
@@ -193,7 +198,7 @@ Point in Regarding to solve the Issue:
        ```
 
        So XFAIL Can be solve by Efficient Implementation of above method and If something to implement I am going to 
-       implement it.
+       implement it. *Comment - How?*
  
 ## **Improvement in limit algorithm:**
 Present Limit computation is based on gruntz algorithm and use series to get leading_term.Main step of this algorithm is to make set of Mrvterm(Most Rapid Varying term).gruntz working for exp-log function.rewriting as tractable function enable most function to compute its limit. 
@@ -230,6 +235,11 @@ to express the fact that cos(x) is bounded oscillatory as x->oo, gruntz could pr
        Summation(b(n)*x**n, (n, 0, oo))
        where b(n) = -Summation(a(i)*b(n-i), (i, 0, oo))/a(0)
   ``` 
+
+*Comment - It looks as if you have repeated things. It would be nice if you could club all the information regarding to a certain topic at same place.*
+
+*Comment - You should talk about how you are going to do this, with respect to series.*
+
 * Series Expansion With Assumptions of variable
    Lets take example:
    
@@ -320,6 +330,8 @@ Step By step Solution for Fibbonacci:
                                                          /  (- 1/2 n)! * (1/2 n)! 
 
      ```
+
+*Comment - You should write a little about, how you will handle this in the actual code.*
 
 # Implementation of Multivariate Series:
    Single Variable FormalPowerSeries can be easily computed from present algorithm but ,it is not Not Implemented for  Multivariate function.But it can be extended for multivariable.Here What Mathmatica Does with these type series
