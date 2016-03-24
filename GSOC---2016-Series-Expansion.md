@@ -48,7 +48,7 @@ Here ,Sub-Project.
       * Convolution
       * Series Expansion With Assumptions of variable
 
-*Comment - Examples of how the above things would be nice*
+*Comment - Examples of how the above things will work would be nice*
 
 * **Extension of Formal Power series**
     * Implement Formal Power series for Special Function/Orthogonal Polynomial *(Comment - Some Details please)*
@@ -144,8 +144,10 @@ sin(x)
      2    24        
 >>> 
 
-*Comment - You could work on https://github.com/sympy/sympy/issues/9885*
 ```
+
+*Comment - You could work on https://github.com/sympy/sympy/issues/9885*
+
 # Improvement
 
 ## Working On issue Related To series and limits -
