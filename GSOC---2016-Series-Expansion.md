@@ -26,8 +26,6 @@ Resently I have started contributing in sympy . pull requests are related to lim
 
 *  [#10680](https://github.com/sympy/sympy/issues/10680) Integral is not working non-polynomial( x**log(x**log(x**log(x))) ).
 
-*Comment - Use code blocks for writing code*
-
 *  [#10868](https://github.com/sympy/sympy/issues/10868) sympy is unable to solve limit for function log( x ) + asech( x ) at both point x = 0 and x = oo .
 
 ### Project:
@@ -48,26 +46,24 @@ Here ,Sub-Project.
       * Convolution
       * Series Expansion With Assumptions of variable
 
-*Comment - Examples of how the above things will work would be nice*
-
 * **Extension of Formal Power series**
-    * Implement Formal Power series for Special Function/Orthogonal Polynomial *(Comment - Some Details please)*
-    * Implementing Multi-Variate Formal Power series *(Comment - How do you plan on doing this?)*
+    * Implement Formal Power series for Special Function/Orthogonal Polynomial
+    * Implementing Multi-Variate Formal Power series
 
-* **Unifying series and expansion** *(Comment - Something need to be added here?)*
+* **Unifying series and expansion**
 # **Timeline:**
    
     * Week 1: Made Pass All @XFAIL TEST - CASES In Formal Series
-    * Week 2: Improve the limit or solve issue related to limit *(Comment - Specifications?)*
+    * Week 2: Improve the limit or solve issue related to limit 
     * Week 3-4: Implement Extra method in Formal Series(Inverse ,composition,convolution,series with assumption,etc)
     * Week 5: Add test-cases for FormalSeries for new operation
     * Week 6: Implement FormalSeries Special Funtion and Add Test - cases(fibbonaci,airy function,Bessel functions 
-              etc.) *(Comment - Specifications?)*
-    * Week 7: Implement Multivariate Series for Normal function. *(Comment - Specifications?)*
-    * Week 8: Add Test Case For Multivariate -Series. *(Comment - This is generally done along with the code)*
+              etc.) 
+    * Week 7: Implement Multivariate Series for Normal function.
+    * Week 8: Add Test Case For Multivariate -Series.
     * Week 9-10: Unifying all type of series(Import Whole Implementation of Formal Series to new series module 
-                 un_series() ) *(Comment - Elaborate)*
-    * Week 11: Work on Internal Representation of Series(Differentiate all types series) *(Comment - Elaborate)*
+                 un_series() )
+    * Week 11: Work on Internal Representation of Series(Differentiate all types series)
     * Week 12: Add test cases for new series module (un_series)
     * Week 13: Documentation, docstrings and stylistic changes where necessary
 
@@ -144,8 +140,7 @@ sin(x)
 >>> 
 
 ```
-Relevant Issue 
-*Comment - You could work on https://github.com/sympy/sympy/issues/9885*
+Relevant Issue https://github.com/sympy/sympy/issues/9885
 
 # Improvement
 
@@ -396,10 +391,6 @@ x + ── + ──── + O⎝x ⎠
         
 ```
 
-*Comment - It looks as if you have repeated things. It would be nice if you could club all the information regarding to a certain topic at same place.*
-
-*Comment - You should talk about how you are going to do this, with respect to series.*
-
 * Series Expansion With Assumptions of variable
 In present formal series if we want compute the series of piecewise function , 
 Lets take example:
@@ -501,8 +492,6 @@ Step By step Solution for Fibbonacci:
                                                          /  (- 1/2 n)! * (1/2 n)! 
 
      ```
-
-*Comment - You should write a little about, how you will handle this in the actual code.*
 
 # Implementation of Multivariate Series:
    Single Variable FormalPowerSeries can be easily computed from present algorithm but ,it is not Not Implemented for  Multivariate function.But it can be extended for multivariable.Here What Mathmatica Does with these type series
