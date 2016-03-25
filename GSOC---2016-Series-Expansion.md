@@ -32,7 +32,7 @@ Resently I have started contributing in sympy.pull requests are related to limit
 
 ### Project:
 
-The Project is divided into subject based on Improvement(Method Implementation) and Extension.In Gsoc 2014 and Gsoc 2015 lot of work has been already done by Avichal Dayal and Sartaj singh on FormalPowerSeries and Asymtotic Expansion.SymPy now has support for Formal   Power Series (series.formal).The algorithm[1] is more or less complete.According to me sympy need a good User-Interface for it's Series Representation and expansion for user.As like given in UD - Function expansions and series - user interface .
+The Project is divided into sub-project based on Improvement(Method Implementation) and Extension.In Gsoc 2014 and Gsoc 2015 lot of work has been already done by Avichal Dayal and Sartaj singh on FormalPowerSeries and Asymtotic Expansion.SymPy now has support for Formal   Power Series (series.formal).The algorithm[1] is more or less complete.According to me sympy need a good User-Interface for it's Series Representation and expansion for user.As like given in UD - Function expansions and series - user interface .
 
 Some method has been implemented in FormalPowerSeries But not all.There lots of thing for extension and Improvement in module.The module should be made faster.There are also a lot of XFAIL tests that can be made to pass.I have devided it in form of Sub project.
 
@@ -179,8 +179,8 @@ sin(x)
          ```
          Writes the infinite series in summation form
          ```
-Most of test cases fails in these methods.I observe while fixing XFAIL Test case most of time while Computing of DE(Differential Equation is going to fail) .
-Here Example from XFAIL test case
+Most of test cases fails in these methods.I have observed that XFAIL Test cases most of time fail while Computing of DE(solve_DE() unable to solve the Differential Equation) .
+Here Example from XFAIL test case -
 
    ```
 >>>f=x**n*sin(x**2)    
@@ -200,19 +200,78 @@ Point in Regarding to solve the Issue:
        ```
 
        So XFAIL Can be solve by Efficient Implementation of above method and If something to implement I am going to 
-       implement it. *Comment - How?*
- 
-## **Improvement in limit algorithm:**
-Present Limit computation is based on gruntz algorithm and use series to get leading_term.Main step of this algorithm is to make set of Mrvterm(Most Rapid Varying term).gruntz working for exp-log function.rewriting as tractable function enable most function to compute its limit. 
-Also gruntz can solve only fix Number of class function.Most of function are not working Yet.Present algorithm can be extend further to work for more function.
+       implement it.
+ But If We observe the actual result then it will clear that how we have to solve this.
+```
+>>> x**n*fps(sin(x**2),x,0).truncate(18)
+   ⎛      6    10    14          ⎞
+ n ⎜ 2   x    x     x       ⎛ 18⎞⎟
+x ⋅⎜x  - ── + ─── - ──── + O⎝x  ⎠⎟
+   ⎝     6    120   5040         ⎠
+>>> 
 
+```
+here we can observe that expansion of `fps(x**n*sin(x**2),x)`
+is similar as  if we separate the term x**n and expand `sin(x**2)` and multiply it `x**n`. 
+So I am going to implement a module which is going to care about this.
+```
+>>>fps(f(x),x)
+
+if f(x) has term like (x**n) then separate it from function and compute series for remaining function and then  
+multiply with whole series with x**n.
+
+``` 
+
+Issue That I have found Regarding to Series Expansion:
+
+1.Unable to compute series for function who has binomial Expansion ,like
+ 
+```
+>>> fps((1+x)**n,x)
+No output will shown by present algorithm
+
+```
+
+2.Another terms like x**log(x) (in general x**f(x) )
+```
+>>> fps(x**log(x),x)
+ log(x)
+x      (from present fps)
+```
+.
+But we have expansion for it
+ 
+```
+>>>fps(x**log(x),x,1)
+
+1+ (x-1)**2 - (x-1)**3 + 17 * (x-1)**4 - 11  * (x-1)**5 + O((x-1)**6)
+                         __              __
+                         12              6 
+```
+
+there are similar function whose expansion can not be computed by present series algorithm - x**sin(x) , exp(sin(x)), log(sin(x)) etc.
+
+* Except x**f(x) , other function can be solved by composition of series ("exp(sin(x)) composition of exp(x) and sin(x) ").
+  
+
+## **Improvement in limit algorithm:**
+Present Limit computation is based on gruntz algorithm and use series to get leading_term.Main step of this algorithm is to make set of Mrvterm(Most Rapid Varying term).**Gruntz use series for limits calculation, and series algorithm use limits to calculate terms**. gruntz working for exp-log function.and rewriting as tractable function enable most function to compute its limit.
+
+Also gruntz can solve only fix Number of function.Most of function are not working Yet.Present algorithm can be extend further to work for more function.
+
+Points Regarding to Improvement of limit
+*  
+
+
+
+Here Example
 * limit of fraction with oscillating term in the numerator:
 
 ```
 >>> limit((n+cos(n))/n,n,oo)
->>>     x + cos(x)
+>>>  n + cos(n)
 lim ──────────
-x─→∞    x     
+n─→∞    n     
 
 ```
 
@@ -221,34 +280,120 @@ stuff due to the properties of these function fields.we know the behaviour of co
 to express the fact that cos(x) is bounded oscillatory as x->oo, gruntz could probably be adapted to compute limits like this. There is some work done on this topic[5].This is based on so called transseries . I am going through book ,It will take some time to understand it.
 
 ### Implement some method in present Formal Series
+When we manipulate power series, it is sometimes convenient to think of the series as representing functions, which 
+we can, for example, compose or invert, convolute.
+
+* Computing the Coefficient of power of series (f(x)**n where f(x) is formal power series)
+
+Let A formal Power series given as w(x) = summation( a_n * x_n, (n, 0, oo) )
+
+and a_0 != 0 then coefficient of Power series raised to powers can be computed by recurrence relation
+```
+w(x)**m = summation( c_n * x_n ( n*m, 0, oo))
+
+c_0 = ( a_0 **m )
+c_k = (1 /k * a_0) * summation( ( m*j - k + j) * a_j * c_(k− j) ,( j, 1, k) )
+follow this recurrence relation.
+
+```
+
+```
+Sample run
+>>>ps = fps( sin(x), x)
+>>> ps.coefficient(n=3 ,pow=10) only one change in coefficient module, we can pass one extra parameter which is 
+ (raised power).
+
+>>> [1, - 5/3 , -59 / 72]
+
+```
 
 * Convolution
 
-* Composition
+the Cauchy product is the [Discrete_convolution](https://en.wikipedia.org/wiki/Convolution#Discrete_convolution) of two infinite series or can used for power series .
+consider two power series 
 
-   There exists a closed formula for composition of two power series and also to find the coefficients. This link   
-    mentions them clearly: http://en.wikipedia.org/wiki/Fa%C3%A0_di_Bruno%27s_formula
+ 
+* Composition
+for example given two formal series:
+
+```
+f(x)=summation(a_n * x_n, (n, 0, oo))
+g(x)=summation(b(n)*x**n, (n, 0, oo))
+
+```
+one can compute the composition like-
+```
+g(f(x))= summation(b_n * f(x)**n , (n, 0, oo))) =summation(c_n * X**n ,(n,0, oo))
+
+```
+
+where the coefficients c_n are determined by "expanding out" the powers of f(x):
+There exists a closed formula for composition of two power series and also to find the coefficients. This link   mentions them clearly: http://en.wikipedia.org/wiki/Fa%C3%A0_di_Bruno%27s_formula
+
+Example:
+
+```
+>>>g(x) = fps(exp(x),x)
+         2    3    4     5        
+        x    x    x     x     ⎛ 6⎞
+1 + x + ── + ── + ── + ─── + O⎝x ⎠
+        2    6    24   120        
+>>> 
+>>>f(x) = fps(sin(x),x)
+     3     5        
+    x     x     ⎛ 6⎞
+x - ── + ─── + O⎝x ⎠
+    6    120        
+
+>>> fps(exp(x),x).ComposeSeries(sin(x)) "This will compose the exp(x)'s series with sin(x)'s series "
+         2    4    5             
+        x    x    x     ⎛ 6⎞
+1 + x + ── - ── - ── + O⎝x ⎠
+        2    8    15           
+This replaces the variable in the power series for exp(x) by a power series for sin(x).
+```
 
 * Inversion
+for A = a_0 + a_1 * x + ....
+Suppose that A has an inverse B = b_0 + b_1 * x + .... then the constant term a_0 b_0 of A * B is the constant term of the identity series, i.e. , it is 1.
 
+b_0 = 1 / a_0 (provided a_0 is invertible)
   ```
    >>> ps1 = Summation(a(n)*x**n, (n, 0, oo))
    >>> ps1.invert()
        Summation(b(n)*x**n, (n, 0, oo))
-       where b(n) = -Summation(a(i)*b(n-i), (i, 0, oo))/a(0)
+       where b(n) = -Summation(a(i) * b(n-i), (i, 0, oo))/a(0) (Explicit Recursive Formula)
   ``` 
+Example:
+
+```
+
+>>> fps(sin(x),x)
+     3     5        
+    x     x     ⎛ 6⎞
+x - ── + ─── + O⎝x ⎠
+    6    120        
+
+>>> fps(sin(x),x).inverse()
+     3      5        
+    x    3⋅x     ⎛ 6⎞
+x + ── + ──── + O⎝x ⎠
+    6     40 
+        
+```
 
 *Comment - It looks as if you have repeated things. It would be nice if you could club all the information regarding to a certain topic at same place.*
 
 *Comment - You should talk about how you are going to do this, with respect to series.*
 
 * Series Expansion With Assumptions of variable
-   Lets take example:
+In present formal series if we want compute the series of piecewise function , 
+Lets take example:
    
    ```
     >>>fps(acos(x),x,1).truncate(2)
 
-              _______   √2⋅ⅈ⋅√x⋅(x - 1)    ⎛       2       ⎞
+               _______   √2⋅ⅈ⋅√x⋅(x - 1)   ⎛       2       ⎞
        √2⋅ⅈ⋅╲╱ x - 1  - ─────────────── + O⎝(x - 1) ; x → 1⎠
                         12                            
 
@@ -258,7 +403,7 @@ to express the fact that cos(x) is bounded oscillatory as x->oo, gruntz could pr
      >>> 
 
      ```
-   while mathmatica able to solve it:
+   But it can be solvable by mathmatica series methods:
     Example from mathmatica:
     ```
     >>> Series(p,{x,1,1})
@@ -266,27 +411,27 @@ to express the fact that cos(x) is bounded oscillatory as x->oo, gruntz could pr
      2⋅ⅈ⋅╲╱ x - 1 + O⎝(x - 1)**3/2 ; x → 1⎠
 
       
-    ```   
+    ```
 
- so method can be implemented to resolve the assumption in series.
 
 # Extension:
 
 ## Special functions series implementation:
+
 Also I was thinking of having formalSeries made separately for special functions similar to what 
 eval_aseries and eval_nseries do. Although this algorithm can find series for error functions, exponential        
 integral functions etc, as well, it will be better to implement for them separately.
 here list of these special function-
 
-The algorithm has been extended to handle many special functions, in particular orthogonal poly-nomials.list of 
-function for which we compute FormalSeries-
+The algorithm has been extended to handle many special functions(Required steps already implemented), in particular orthogonal poly-nomials.list of 
+function for which we will compute FormalSeries-
 
 1. Fibonacci polynomials Fibonacci(n,x)
 2. the Bessel functions BesselJ(n,x), BesselY(n,x), BesselI(n,x), and BesselK(n,x)
 3. Hankel functions Hankel1(n,x), and Hankel2(n,x)
 4. the Kummer functions KummerM(a,b,x), and KummerU(a,b,x)
 
-other function also there.
+other function also there in the list.
     .Compute Series -
 
       Example From Reference[1]:
@@ -297,6 +442,7 @@ other function also there.
           F0 (x) = 0
           F1 (x) = 1.
       ``` 
+
 As above given four step for implementing the Formal Series ,same Approach can be also implemented for these  
 type function.
 But here several things that  We should keep in our mind that:
@@ -310,21 +456,30 @@ But here several things that  We should keep in our mind that:
            ```
             Fn (x).diff(x,1) = (n − 1) * x * Fn (x) + 2 * n * Fn−1 (x) / (x**2+4)
            ```
+
 Step By step Solution for Fibbonacci:
       
       1. solve_DE(Fibbonaci(n,x) , x)
+
          ```
-          (x**2+4) * F(x).diff(x,2) + (n-1) *(n+1) *F(x) + 3*x * F(x).diff(x,1)        
+          if(f(x) is fibbonaci type):
+           make_de(use fibbinaci derivative rule):
+             DE : (x**2+4) * F(x).diff(x,2) + (n-1) *(n+1) *F(x) + 3*x * F(x).diff(x,1)        
          ```
       2. SolveRE():
+
        ```
+       FPSRecursion() ### this table to solve RE
+        Recurrence Rule :
         x = 0: Fn (0) = F n−2 (0)
       
         x=0 as initial point 
        ```
    
-      3. Compute_fps(Fibonacci(n,x), x): 
+      3. _compute_fps(Fibonacci(n,x), x):
+ 
         ```
+     
      Series: (sin(1 / 2*pi*n)**2 * (n-1)*(n-2) * Summation((-1)**k (- 1/2 n + 1/2 + k)! (1/2 n + 1/2 + k)! * x**2k,{ 
                     k, 0 , oo})) / ((n -2*k-1)*(n + 2 k + 1) * (2 k)!) 
                    
@@ -349,7 +504,8 @@ Power series in two variables:
       O[x]**4)  
 ```
 So power series with multivariable can be computed.and Present algorithm is in state of Extension.
-We need some method which can combine two(number of variable) individual series first calculate it wrt to one variable then wrt another variable . But this approach only good for till there are two variable . what if more than two variable are there.
+We need some method which can combine two(number of variable) individual series.first it will calculate series w.r.t to one variable then w.r.t another variable . But this approach only good ,till there are two variable . what if more than two variable are there.
+
 step by solution of above example
 ```
 >>> s = fps(sin(x+y),x,0)
@@ -359,17 +515,29 @@ step by solution of above example
       O[x]**4)
 
 ```
-So it is time to implement it. and it is easy to implement it. [5] as explained about multi-series of Inverse Function. presently I am reading this book, and try to understand algorithm to computing these types of series.
+
+* catch the exception of NotImplementedError("multivariate formal power series") in actual code and call the module   
+Multi_fps(),where we can handle the multivariate series.In Multi_fps() we will separate the variable and calculate series as I explain above.
+
+So it is time to implement it. and it is easy to implement. [5] explained about multi-series of Inverse Function. presently I am reading this book, and try to understand algorithm to computing these types of series.If it will compatible to implement and not time consuming, then I will implement it but I am sure about it.
 
 # Unifying the Series and Expansion
 
-After Improvement and Implementation , Same FormalPowerseries Algorithm[1] Can use as unifying the series and 
-expansion, new class can be construct to work with all types of series and it's operation.
-What exactly idea is FormalPowerSeries ---> series(FormalPowerSeries, TaylorSeries,LaurentSeries, Expansion(truncated series with order term O() )).
+I think that sympy series needs a good user_interface for it's series.User should acknowledged by more information about series.so I plan to implement a new type of series.After Improvement and Implementation , Same FormalPowerseries Algorithm[1] Can used to implement this type of series.new class can be construct to work with all types of series and it's operation . What exactly idea is FormalPowerSeries ---> series(FormalPowerSeries, TaylorSeries,LaurentSeries, Expansion(truncated series with order term O() )).In this Way we will get unified version of series.
+
 #### Basic class structure: <--un_series-->
+* Points Regarding to implement it-
+  * I am not going to implement a whole new series ,just Older formalPowerSeries file can be use for this.I am going  
+    create a new class named is un_series().where I just handle the properties of different - different type of   
+    series.so that while computing the series user will get more information about function and it's corresponding 
+    series.  
+  * Methods Which are given below just require some checks while computing series.And It will be easy to implement    
+    all these.
+  * New Series Will be more compatible for user.
 
 For Example:
 sample Run-
+
 ```
 
 >>> s=sin(x).un_series(x,0,Kind="formal")
@@ -409,7 +577,7 @@ Big-O signals to user what precision is and to do not forget terms of orders. Al
 
 Note:
 
-All Operation that part of FormalPowerSeries can also be performed for un_series( ) .Difference only that while performing operation, un_series( ) should have track about property of function(what is type of series it represent).
+All Operation that was part of FormalPowerSeries can also be performed for new un_series( ) . Difference only that while performing operation, un_series( ) should have track about property of function(what is type of series it represent).
 
 ## Internal and screen representations
 User in above examples can do not suspect of internal representation of series. But really .un_series() method yield the expression of special type.
