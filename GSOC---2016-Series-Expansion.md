@@ -14,7 +14,7 @@ My name is Abhishek Verma and I am a second year Computer Science student at Nat
 Math has been a strong point for me. I have taken relevant courses in Math like Linear and Abstract algebra and I am quite familiar with the concepts.Presently I am taking Discrete Mathematics Course.
 
 ## Contribution to sympy
-Resently I have started contributing in sympy.pull requests are related to limits and Integration.
+Resently I have started contributing in sympy . pull requests are related to limits and Integration.
 
 * Merged:
  * [#10792](https://github.com/sympy/sympy/pull/10792) integrals: Improved heurisch.py to get Unevaluated Integral Object of non-polynomial.
@@ -58,15 +58,14 @@ Here ,Sub-Project.
 # **Timeline:**
    
     * Week 1: Made Pass All @XFAIL TEST - CASES In Formal Series
-    * Week 2: Implement Method Related to limit and method for fast limit computation(limit With oscillating function 
-                Implement Tractable function(gruntz unable to solve) ) *(Comment - Specifications?)*
-    * Week 3: Implement Extra method in Formal Series(Inverse , composition,convolution,series with assumption,etc)
-    * Week 4: Add test-cases for FormalSeries for new operation
-    * Week 5: Implement FormalSeries Special Funtion and Add Test - cases *(Comment - Specifications?)*
-    * Week 6: Implement Multivariate Series for Normal function. *(Comment - Specifications?)*
-    * Week 7-8 : Implement Multivariate Series for inverse Function *(Comment - Specifications?)*
-    * Week 9: Add Test Case For Multivariate -Series. *(Comment - This is generally done along with the code)*
-    * Week 10: Unifying all type of series(Import Whole Implementation of Formal Series to new series module 
+    * Week 2: Improve the limit or solve issue related to limit *(Comment - Specifications?)*
+    * Week 3-4: Implement Extra method in Formal Series(Inverse ,composition,convolution,series with assumption,etc)
+    * Week 5: Add test-cases for FormalSeries for new operation
+    * Week 6: Implement FormalSeries Special Funtion and Add Test - cases(fibbonaci,airy function,Bessel functions 
+              etc.) *(Comment - Specifications?)*
+    * Week 7: Implement Multivariate Series for Normal function. *(Comment - Specifications?)*
+    * Week 8: Add Test Case For Multivariate -Series. *(Comment - This is generally done along with the code)*
+    * Week 9-10: Unifying all type of series(Import Whole Implementation of Formal Series to new series module 
                  un_series() ) *(Comment - Elaborate)*
     * Week 11: Work on Internal Representation of Series(Differentiate all types series) *(Comment - Elaborate)*
     * Week 12: Add test cases for new series module (un_series)
@@ -145,7 +144,7 @@ sin(x)
 >>> 
 
 ```
-
+Relevant Issue 
 *Comment - You could work on https://github.com/sympy/sympy/issues/9885*
 
 # Improvement
@@ -228,7 +227,8 @@ Issue That I have found Regarding to Series Expansion:
  
 ```
 >>> fps((1+x)**n,x)
-No output will shown by present algorithm
+
+Nothing is shown by present algorithm
 
 ```
 
@@ -260,11 +260,19 @@ Present Limit computation is based on gruntz algorithm and use series to get lea
 Also gruntz can solve only fix Number of function.Most of function are not working Yet.Present algorithm can be extend further to work for more function.
 
 Points Regarding to Improvement of limit
-*  
+* limit(3**n*3**(-n - 1)*(n + 1)**2/n**2, n, oo) 
+   >>> 1
+   which is wrong ,here we required good checking in "ok() lamda" function function .Relevent issue #10610.
+ 
+* limit(4*x*hyper([S(1)/2],[S(3)/2, S(3)/2], -x**2), x, oo)
+   which need expand(hyperexpand) and implementation of tractable function.
+
+* I can observe that , We need a Module which the keep track of function either it is compatible for gruntz 
+  algorithm or not.that module can check ,if  function need simplification ,expand , or variable manipulation so that it become compatible for gruntz.ex -: hyper-function.
+
+Here Example an
 
 
-
-Here Example
 * limit of fraction with oscillating term in the numerator:
 
 ```
@@ -309,9 +317,15 @@ Sample run
 
 * Convolution
 
-the Cauchy product is the [Discrete_convolution](https://en.wikipedia.org/wiki/Convolution#Discrete_convolution) of two infinite series or can used for power series .
-consider two power series 
+the Cauchy product is the [Discrete_convolution](https://en.wikipedia.org/wiki/Convolution#Discrete_convolution) of two infinite series or can used for power series.
 
+```
+s1 = summation( a_n1 * x_n1, (n1, 0, oo) )
+s2 = summation( a_n2 * x_n2, (n2, 0, oo) )
+convolute(s1,s2) = summation( c_k * x_k, (k, 0, oo) )
+c_k = summation( a_k * b_(k-l), (l, 0, k) )
+
+```
  
 * Composition
 for example given two formal series:
