@@ -255,9 +255,12 @@ Present Limit computation is based on gruntz algorithm and use series to get lea
 Also gruntz can solve only fix Number of function.Most of function are not working Yet.Present algorithm can be extend further to work for more function.
 
 Points Regarding to Improvement of limit
-* limit(3**n*3**(-n - 1)*(n + 1)**2/n**2, n, oo) 
-   >>> 1
-   which is wrong ,here we required good checking in "ok() lamda" function function .Relevent issue #10610.
+* limit(3**n*3**(-n - 1)*(n + 1)**2/n**2, n, oo)
+
+> 1
+
+which is wrong ,here we required good checking in "ok() lamda" function function.
+Relevent issue [#10610](https://github.com/sympy/sympy/issues/10610).
  
 * limit(4*x*hyper([S(1)/2],[S(3)/2, S(3)/2], -x**2), x, oo)
    which need expand(hyperexpand) and implementation of tractable function.
